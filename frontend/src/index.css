@@ -1,0 +1,64 @@
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-arabic: "Tajawal", "Geeza Pro", "Arabic Typesetting", sans-serif;
+
+  /* Vibrant Indigo/Purple scale for Premium Colorful feel */
+  --color-primary-50: #eef2ff;
+  --color-primary-100: #e0e7ff;
+  --color-primary-200: #c7d2fe;
+  --color-primary-300: #a5b4fc;
+  --color-primary-400: #818cf8;
+  --color-primary-500: #6366f1;
+  --color-primary-600: #4f46e5;
+  --color-primary-700: #4338ca;
+  --color-primary-800: #3730a3;
+  --color-primary-900: #312e81;
+  --color-primary-950: #1e1b4b;
+}
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-800 antialiased font-sans transition-colors duration-200;
+    /* Soft colorful background mesh */
+    background-image: 
+      radial-gradient(at 0% 0%, hsla(253,16%,7%,0.02) 0, transparent 50%), 
+      radial-gradient(at 50% 0%, hsla(225,39%,30%,0.03) 0, transparent 50%), 
+      radial-gradient(at 100% 0%, hsla(339,49%,30%,0.03) 0, transparent 50%);
+    background-attachment: fixed;
+  }
+
+  html[dir='rtl'] body {
+    font-family: "Tajawal", "Geeza Pro", "Arabic Typesetting", sans-serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-4 py-2 bg-gradient-to-r from-primary-600 to-purple-600 text-white rounded-xl shadow-[0_4px_14px_0_rgba(99,102,241,0.39)] hover:shadow-[0_6px_20px_rgba(99,102,241,0.23)] hover:scale-[1.02] hover:from-primary-500 hover:to-purple-500 transition-all duration-300 focus:ring-4 focus:ring-primary-500/50 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 font-semibold;
+  }
+
+  .btn-secondary {
+    @apply px-4 py-2 bg-white text-slate-700 border border-slate-200/60 rounded-xl hover:bg-slate-50 hover:border-slate-300 shadow-sm transition-all duration-300 focus:ring-4 focus:ring-slate-200/50 font-medium;
+  }
+
+  .btn-danger {
+    @apply px-4 py-2 bg-gradient-to-r from-rose-500 to-red-600 text-white rounded-xl shadow-[0_4px_14px_0_rgba(225,29,72,0.39)] hover:shadow-[0_6px_20px_rgba(225,29,72,0.23)] hover:scale-[1.02] transition-all duration-300 focus:ring-4 focus:ring-rose-500/50 font-semibold;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 bg-white border border-slate-200/80 rounded-xl shadow-sm focus:ring-4 focus:ring-primary-500/20 focus:border-primary-500 outline-none transition-all duration-300;
+  }
+
+  .card {
+    @apply bg-white/70 backdrop-blur-3xl rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-white/80 p-6;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+  .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+  .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+}

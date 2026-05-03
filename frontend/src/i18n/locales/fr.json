@@ -1,0 +1,91 @@
+{
+  "common": {
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "add": "Ajouter",
+    "actions": "Actions",
+    "search": "Rechercher...",
+    "status": "Statut",
+    "date": "Date",
+    "currency": "MAD"
+  },
+  "nav": {
+    "dashboard": "Tableau de bord",
+    "products": "Produits",
+    "orders": "Commandes",
+    "movements": "Mouvements de Stock",
+    "logout": "Se déconnecter",
+    "language": "العربية"
+  },
+  "auth": {
+    "login": "Connexion",
+    "username": "Nom d'utilisateur",
+    "password": "Mot de passe",
+    "error_empty": "Veuillez remplir tous les champs"
+  },
+  "dashboard": {
+    "totalProducts": "Total Produits",
+    "totalStock": "Stock Total",
+    "lowStock": "Rupture de Stock Imminente",
+    "totalOrders": "Total Commandes",
+    "recentMovements": "Mouvements Récents",
+    "recentOrders": "Commandes Récentes",
+    "noRecentMovements": "Aucun mouvement récent",
+    "noRecentOrders": "Aucune commande récente",
+    "dashboard_subtitle": "Aperçu rapide de votre activité."
+  },
+  "products": {
+    "title": "Gestion des Produits",
+    "name": "Nom du Produit",
+    "sku": "Code SKU",
+    "price": "Prix de Vente",
+    "purchasePrice": "Prix d'Achats",
+    "stock": "Stock Actuel",
+    "category": "Catégorie",
+    "brand": "Marque",
+    "low_stock_alert": "Stock Faible",
+    "minStockAlert": "Alerte Stock Min",
+    "choose_image": "Choisir une image",
+    "add_success": "Produit ajouté",
+    "edit_success": "Produit modifié",
+    "delete_success": "Produit supprimé définitivement",
+    "search_placeholder": "Rechercher un produit..."
+  },
+  "orders": {
+    "title": "Gestion des Commandes",
+    "orderNumber": "N° de Commande",
+    "customer": "Client",
+    "total": "Total",
+    "status": {
+      "pending": "En attente",
+      "confirmed": "Confirmée",
+      "delivered": "Livrée",
+      "cancelled": "Annulée"
+    }
+  },
+  "movements": {
+    "title": "Historique des Mouvements",
+    "subtitle": "Historique complet des entrées, sorties et ajustements.",
+    "type": {
+      "IN": "Entrée",
+      "OUT": "Sortie",
+      "ADJUST": "Ajustement"
+    },
+    "quantity": "Quantité",
+    "reason": "Raison",
+    "linkedOrder": "Commande Liée"
+  },
+  "profile": {
+    "title": "Mon Profil",
+    "subtitle": "Gérez vos informations personnelles",
+    "role_admin": "Administrateur",
+    "role_seller": "Vendeur",
+    "new_password": "Nouveau mot de passe (optionnel)",
+    "password_placeholder": "Laisser vide pour conserver l'actuel",
+    "password_hint": "Les changements s'appliquent immédiatement",
+    "update_success": "Profil mis à jour avec succès",
+    "update_error": "Erreur lors de la mise à jour"
+  }
+}

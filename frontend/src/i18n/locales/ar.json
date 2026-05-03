@@ -1,0 +1,91 @@
+{
+  "common": {
+    "save": "حفظ",
+    "cancel": "إلغاء",
+    "delete": "حذف",
+    "edit": "تعديل",
+    "add": "إضافة",
+    "actions": "إجراءات",
+    "search": "بحث...",
+    "status": "الحالة",
+    "date": "التاريخ",
+    "currency": "درهم"
+  },
+  "nav": {
+    "dashboard": "لوحة القيادة",
+    "products": "المنتجات",
+    "orders": "الطلبات",
+    "movements": "حركات المخزون",
+    "logout": "تسجيل الخروج",
+    "language": "Français"
+  },
+  "auth": {
+    "login": "تسجيل الدخول",
+    "username": "اسم المستخدم",
+    "password": "كلمة المرور",
+    "error_empty": "يرجى ملء جميع الحقول"
+  },
+  "dashboard": {
+    "totalProducts": "إجمالي المنتجات",
+    "totalStock": "إجمالي المخزون",
+    "lowStock": "نقص المخزون الوشيك",
+    "totalOrders": "إجمالي الطلبات",
+    "recentMovements": "الحركات الأخيرة",
+    "recentOrders": "الطلبات الأخيرة",
+    "noRecentMovements": "لا توجد حركات أخيرة",
+    "noRecentOrders": "لا توجد طلبات أخيرة",
+    "dashboard_subtitle": "نظرة سريعة على نشاطك"
+  },
+  "products": {
+    "title": "إدارة المنتجات",
+    "name": "الاسم",
+    "sku": "رمز التخزين (SKU)",
+    "price": "سعر البيع",
+    "purchasePrice": "سعر الشراء",
+    "stock": "المخزون الحالي",
+    "category": "الفئة",
+    "brand": "العلامة التجارية",
+    "low_stock_alert": "مخزون منخفض",
+    "minStockAlert": "تنبيه الحد الأدنى للمخزون",
+    "choose_image": "اختر صورة",
+    "add_success": "تمت إضافة المنتج بنجاح",
+    "edit_success": "تم تعديل المنتج بنجاح",
+    "delete_success": "تم الحذف نهائياً",
+    "search_placeholder": "البحث عن منتج..."
+  },
+  "orders": {
+    "title": "إدارة الطلبات",
+    "orderNumber": "رقم الطلب",
+    "customer": "العميل",
+    "total": "الإجمالي",
+    "status": {
+      "pending": "قيد الانتظار",
+      "confirmed": "مؤكد",
+      "delivered": "تم التوصيل",
+      "cancelled": "ملغى"
+    }
+  },
+  "movements": {
+    "title": "سجل الحركات",
+    "subtitle": "سجل كامل وتاريخ الدخول والخروج والتعديلات.",
+    "type": {
+      "IN": "دخول",
+      "OUT": "خروج",
+      "ADJUST": "تعديل"
+    },
+    "quantity": "الكمية",
+    "reason": "السبب",
+    "linkedOrder": "طلب مرتبط"
+  },
+  "profile": {
+    "title": "الملف الشخصي",
+    "subtitle": "إدارة معلومات حسابك الشخصي",
+    "role_admin": "مدير النظام",
+    "role_seller": "بائع",
+    "new_password": "كلمة المرور الجديدة (اختياري)",
+    "password_placeholder": "اتركه فارغاً للحفاظ على الكلمة الحالية",
+    "password_hint": "سيتم تطبيق التغييرات فوراً",
+    "update_success": "تم تحديث الملف الشخصي بنجاح",
+    "update_error": "حدث خطأ أثناء التحديث"
+  }
+}
