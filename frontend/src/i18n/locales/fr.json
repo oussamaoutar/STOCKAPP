@@ -34,7 +34,10 @@
     "recentOrders": "Commandes Récentes",
     "noRecentMovements": "Aucun mouvement récent",
     "noRecentOrders": "Aucune commande récente",
-    "dashboard_subtitle": "Aperçu rapide de votre activité."
+    "dashboard_subtitle": "Aperçu rapide de votre activité.",
+    "totalRevenue": "Revenu Total",
+    "totalProfit": "Bénéfice Total",
+    "profitMargin": "Marge Bénéficiaire"
   },
   "products": {
     "title": "Gestion des Produits",

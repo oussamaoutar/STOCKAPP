@@ -20,7 +20,7 @@ const createMovement = async (req, res, next) => {
         }
 
         const movementQty = Math.abs(quantity); // ensure positive quantity for logging
-        
+
         let newStock = product.currentStock;
 
         if (type === 'IN') {
@@ -83,7 +83,7 @@ const getMovementById = async (req, res, next) => {
     try {
         const movement = await StockMovement.findById(req.params.id)
             .populate('product', 'name sku imagePath currentStock');
-        
+
         if (movement) {
             res.json(movement);
         } else {
@@ -132,7 +132,7 @@ const updateMovement = async (req, res, next) => {
         } else if (type === 'ADJUST') {
             const difference = quantity - product.currentStock;
             product.currentStock = quantity; // quantity is target exact stock
-            newLoggedQty = difference; 
+            newLoggedQty = difference;
         }
 
         await product.save();
@@ -141,7 +141,7 @@ const updateMovement = async (req, res, next) => {
         movement.quantity = newLoggedQty;
         movement.reason = reason;
         movement.note = note || movement.note;
-        
+
         const updatedMovement = await movement.save();
         res.json(updatedMovement);
     } catch (error) {

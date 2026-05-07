@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import api from '../../services/api';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Plus, Edit, Trash2, Search, AlertCircle } from 'lucide-react';
 import { motion } from 'framer-motion';
 
@@ -38,10 +38,28 @@ const ProductList = () => {
         }
     };
 
-    const filtered = products.filter(p => 
-        p.name.toLowerCase().includes(searchTerm.toLowerCase()) || 
-        p.sku.toLowerCase().includes(searchTerm.toLowerCase())
-    );
+    const [searchParams, setSearchParams] = useSearchParams();
+    const filterParam = searchParams.get('filter') || 'all';
+
+    const handleFilterChange = (e) => {
+        const newFilter = e.target.value;
+        if (newFilter === 'all') {
+            searchParams.delete('filter');
+        } else {
+            searchParams.set('filter', newFilter);
+        }
+        setSearchParams(searchParams);
+    };
+
+    const filtered = products.filter(p => {
+        const matchesSearch = p.name.toLowerCase().includes(searchTerm.toLowerCase()) || 
+                              p.sku.toLowerCase().includes(searchTerm.toLowerCase());
+        
+        if (filterParam === 'low_stock') {
+            return matchesSearch && (p.currentStock <= p.minStockAlert);
+        }
+        return matchesSearch;
+    });
 
     return (
         <div className="space-y-6">
@@ -56,17 +74,25 @@ const ProductList = () => {
             </div>
 
             <div className="card p-0 overflow-hidden">
-                <div className="p-4 border-b border-slate-100 flex items-center bg-slate-50/50">
+                <div className="p-4 border-b border-slate-100 flex flex-col sm:flex-row items-center gap-4 bg-slate-50/50">
                     <div className="relative w-full max-w-md">
                         <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
-                        <input 
-                            type="text" 
+                        <input
+                            type="text"
                             placeholder={t('products.search_placeholder')}
                             className="w-full pl-10 pr-4 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-primary-500 outline-none transition-shadow"
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
                         />
                     </div>
+                    <select 
+                        value={filterParam}
+                        onChange={handleFilterChange}
+                        className="w-full sm:w-auto px-4 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-primary-500 outline-none bg-white text-slate-700 font-medium cursor-pointer"
+                    >
+                        <option value="all">Tous les produits</option>
+                        <option value="low_stock">{t('dashboard.lowStock') || 'Rupture de Stock Imminente'}</option>
+                    </select>
                 </div>
 
                 <div className="overflow-x-auto">
@@ -93,10 +119,10 @@ const ProductList = () => {
                                 </tr>
                             ) : (
                                 filtered.map((product) => (
-                                    <motion.tr 
+                                    <motion.tr
                                         initial={{ opacity: 0 }}
                                         animate={{ opacity: 1 }}
-                                        key={product._id} 
+                                        key={product._id}
                                         className="hover:bg-slate-50/80 transition-colors"
                                     >
                                         <td className="p-4">

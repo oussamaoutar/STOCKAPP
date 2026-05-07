@@ -8,21 +8,35 @@ const useAuthStore = create(
             user: null,
             isLoading: false,
             error: null,
-            
+
             login: async (username, password) => {
                 set({ isLoading: true, error: null });
                 try {
                     const { data } = await api.post('/auth/login', { username, password });
                     set({ user: data, isLoading: false });
                 } catch (error) {
-                    set({ 
-                        isLoading: false, 
-                        error: error.response?.data?.message || error.message 
+                    set({
+                        isLoading: false,
+                        error: error.response?.data?.message || error.message
                     });
                     throw error;
                 }
             },
-            
+
+            register: async (username, password, role) => {
+                set({ isLoading: true, error: null });
+                try {
+                    const { data } = await api.post('/auth/register', { username, password, role });
+                    set({ user: data, isLoading: false });
+                } catch (error) {
+                    set({
+                        isLoading: false,
+                        error: error.response?.data?.message || error.message
+                    });
+                    throw error;
+                }
+            },
+
             logout: () => {
                 set({ user: null });
             },
@@ -30,7 +44,7 @@ const useAuthStore = create(
             clearError: () => set({ error: null })
         }),
         {
-            name: 'auth-storage', 
+            name: 'auth-storage',
         }
     )
 );

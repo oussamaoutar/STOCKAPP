@@ -56,7 +56,7 @@ const MovementList = () => {
             </div>
 
             <div className="card p-0 overflow-hidden">
-                 <div className="overflow-x-auto">
+                <div className="overflow-x-auto">
                     <table className="w-full text-left border-collapse">
                         <thead>
                             <tr className="bg-slate-50 text-slate-500 text-sm border-b border-slate-200">
@@ -69,7 +69,7 @@ const MovementList = () => {
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-slate-100">
-                             {loading ? (
+                            {loading ? (
                                 <tr>
                                     <td colSpan="6" className="p-8 text-center text-slate-500 animate-pulse">...</td>
                                 </tr>
@@ -79,10 +79,10 @@ const MovementList = () => {
                                 </tr>
                             ) : (
                                 movements.map((mov) => (
-                                     <motion.tr 
+                                    <motion.tr
                                         initial={{ opacity: 0 }}
                                         animate={{ opacity: 1 }}
-                                        key={mov._id} 
+                                        key={mov._id}
                                         className="hover:bg-slate-50/80 transition-colors"
                                     >
                                         <td className="p-4 text-slate-500 text-sm">{new Date(mov.date).toLocaleString()}</td>
@@ -91,11 +91,10 @@ const MovementList = () => {
                                             <p className="text-xs text-slate-400">{mov.product?.sku}</p>
                                         </td>
                                         <td className="p-4">
-                                            <span className={`text-xs font-bold uppercase tracking-wider px-2 py-1 rounded-full ${
-                                                mov.type === 'IN' ? 'bg-emerald-100 text-emerald-700' :
-                                                mov.type === 'OUT' ? 'bg-red-100 text-red-700' :
-                                                'bg-blue-100 text-blue-700'
-                                            }`}>
+                                            <span className={`text-xs font-bold uppercase tracking-wider px-2 py-1 rounded-full ${mov.type === 'IN' ? 'bg-emerald-100 text-emerald-700' :
+                                                    mov.type === 'OUT' ? 'bg-red-100 text-red-700' :
+                                                        'bg-blue-100 text-blue-700'
+                                                }`}>
                                                 {t(`movements.type.${mov.type}`)}
                                             </span>
                                         </td>
@@ -113,12 +112,12 @@ const MovementList = () => {
                                                 <Trash2 size={18} />
                                             </button>
                                         </td>
-                                     </motion.tr>
+                                    </motion.tr>
                                 ))
                             )}
                         </tbody>
                     </table>
-                 </div>
+                </div>
             </div>
         </div>
     );

@@ -8,7 +8,7 @@ import StockMovement from '../models/StockMovement.js';
 const getDashboardStats = async (req, res, next) => {
     try {
         const totalProducts = await Product.countDocuments({ isActive: true });
-        
+
         // Use aggregation to find total stock quantity easily
         const stockAgg = await Product.aggregate([
             { $match: { isActive: true } },
@@ -24,7 +24,7 @@ const getDashboardStats = async (req, res, next) => {
         });
 
         const totalOrdersCount = await Order.countDocuments({});
-        
+
         const recentOrders = await Order.find({})
             .sort({ createdAt: -1 })
             .limit(5)

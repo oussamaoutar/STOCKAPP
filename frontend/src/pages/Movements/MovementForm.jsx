@@ -9,11 +9,11 @@ import { ArrowLeft, Save } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 const movementSchema = z.object({
-  product: z.string().min(1, 'Produit requis'),
-  type: z.enum(['IN', 'OUT', 'ADJUST']),
-  quantity: z.coerce.number().min(0, 'La quantité doit être positive'),
-  reason: z.string().min(1, 'Raison requise'),
-  note: z.string().optional()
+    product: z.string().min(1, 'Produit requis'),
+    type: z.enum(['IN', 'OUT', 'ADJUST']),
+    quantity: z.coerce.number().min(0, 'La quantité doit être positive'),
+    reason: z.string().min(1, 'Raison requise'),
+    note: z.string().optional()
 });
 
 const MovementForm = () => {
@@ -90,16 +90,16 @@ const MovementForm = () => {
                 </h1>
             </div>
 
-            <motion.form 
+            <motion.form
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 onSubmit={handleSubmit(onSubmit)} className="card p-8 space-y-6"
             >
                 <div className="space-y-2">
                     <label className="text-sm font-bold text-slate-700">{t('nav.products')} *</label>
-                    <select 
-                        {...register('product')} 
-                        className="input-field py-2.5 bg-white" 
+                    <select
+                        {...register('product')}
+                        className="input-field py-2.5 bg-white"
                         disabled={isEdit} // Disabling product change on edit to prevent complex cross-product unlinking
                     >
                         <option value="">...</option>

@@ -34,7 +34,10 @@
     "recentOrders": "الطلبات الأخيرة",
     "noRecentMovements": "لا توجد حركات أخيرة",
     "noRecentOrders": "لا توجد طلبات أخيرة",
-    "dashboard_subtitle": "نظرة سريعة على نشاطك"
+    "dashboard_subtitle": "نظرة سريعة على نشاطك",
+    "totalRevenue": "إجمالي الإيرادات",
+    "totalProfit": "إجمالي الربح",
+    "profitMargin": "هامش الربح"
   },
   "products": {
     "title": "إدارة المنتجات",
