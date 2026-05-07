@@ -34,6 +34,27 @@ const stockMovementSchema = mongoose.Schema({
     },
     note: {
         type: String
+    },
+    // Financial Snapshots
+    unitCost: {
+        type: Number,
+        default: 0
+    },
+    unitPrice: {
+        type: Number,
+        default: 0
+    },
+    totalCost: {
+        type: Number,
+        default: 0
+    },
+    totalSale: {
+        type: Number,
+        default: 0
+    },
+    profit: {
+        type: Number,
+        default: 0
     }
 }, {
     timestamps: true

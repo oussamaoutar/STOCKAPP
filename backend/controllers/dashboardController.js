@@ -43,6 +43,16 @@ const getDashboardStats = async (req, res, next) => {
         ]);
         const totalRevenue = revenueAgg.length > 0 ? revenueAgg[0].totalRevenue : 0;
 
+        // Calculate Profit from OUT movements
+        const profitAgg = await StockMovement.aggregate([
+            { $match: { type: 'OUT' } },
+            { $group: { _id: null, totalProfit: { $sum: "$profit" }, totalSale: { $sum: "$totalSale" } } }
+        ]);
+        
+        const totalProfit = profitAgg.length > 0 ? profitAgg[0].totalProfit : 0;
+        const totalSaleFromMovements = profitAgg.length > 0 ? profitAgg[0].totalSale : 0;
+        const profitMargin = totalSaleFromMovements > 0 ? (totalProfit / totalSaleFromMovements) * 100 : 0;
+
         res.json({
             totalProducts,
             totalStockQty,
@@ -50,7 +60,9 @@ const getDashboardStats = async (req, res, next) => {
             totalOrdersCount,
             recentOrders,
             recentMovements,
-            totalRevenue
+            totalRevenue,
+            totalProfit,
+            profitMargin
         });
     } catch (error) {
         next(error);

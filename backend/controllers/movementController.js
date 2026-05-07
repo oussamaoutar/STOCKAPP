@@ -43,13 +43,30 @@ const createMovement = async (req, res, next) => {
         product.currentStock = newStock;
         await product.save();
 
+        let totalCost = 0;
+        let totalSale = 0;
+        let profit = 0;
+
+        if (type === 'IN') {
+            totalCost = loggedQty * (product.purchasePrice || 0);
+        } else if (type === 'OUT') {
+            totalCost = loggedQty * (product.purchasePrice || 0);
+            totalSale = loggedQty * (product.sellingPrice || 0);
+            profit = totalSale - totalCost;
+        }
+
         const movement = await StockMovement.create({
             type,
             product: productId,
             quantity: loggedQty,
             reason,
             note,
-            createdBy: req.user._id
+            createdBy: req.user._id,
+            unitCost: product.purchasePrice || 0,
+            unitPrice: product.sellingPrice || 0,
+            totalCost,
+            totalSale,
+            profit
         });
 
         res.status(201).json(movement);

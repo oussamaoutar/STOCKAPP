@@ -64,6 +64,9 @@ const MovementList = () => {
                                 <th className="p-4 font-semibold">{t('products.name')}</th>
                                 <th className="p-4 font-semibold">{t('common.status')}</th>
                                 <th className="p-4 font-semibold">{t('movements.quantity')}</th>
+                                <th className="p-4 font-semibold">Total Cost</th>
+                                <th className="p-4 font-semibold">Total Sale</th>
+                                <th className="p-4 font-semibold">Profit</th>
                                 <th className="p-4 font-semibold">{t('movements.reason')}</th>
                                 <th className="p-4 font-semibold text-right">{t('common.actions')}</th>
                             </tr>
@@ -100,6 +103,15 @@ const MovementList = () => {
                                         </td>
                                         <td className="p-4 font-bold text-slate-800">
                                             {mov.type === 'IN' ? '+' : mov.type === 'OUT' ? '-' : ''}{mov.quantity}
+                                        </td>
+                                        <td className="p-4 text-rose-600 font-semibold text-sm">
+                                            {mov.totalCost > 0 ? `${mov.totalCost} ${t('common.currency') || 'MAD'}` : '-'}
+                                        </td>
+                                        <td className="p-4 text-emerald-600 font-semibold text-sm">
+                                            {mov.totalSale > 0 ? `${mov.totalSale} ${t('common.currency') || 'MAD'}` : '-'}
+                                        </td>
+                                        <td className="p-4 text-blue-600 font-bold text-sm">
+                                            {mov.profit > 0 ? `+${mov.profit} ${t('common.currency') || 'MAD'}` : '-'}
                                         </td>
                                         <td className="p-4 text-slate-600 text-sm max-w-xs truncate" title={mov.reason}>
                                             {mov.reason}
